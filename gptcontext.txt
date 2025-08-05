@@ -1,0 +1,587 @@
+# Project Directory Structure
+
+- src/
+  - app/
+    - favicon.ico
+    - globals.css
+    - layout.js
+    - page.js
+    - api/
+      - therapist-schedule/
+        - route.js
+    - booking/
+      - page.jsx
+      - temp.json
+      - [id]/
+        - page.jsx
+    - login/
+      - page.tsx
+    - register/
+      - page.tsx
+    - styles/
+      - fonts.css
+    - therapist/
+      - [id]/
+        - page.jsx
+    - user/
+      - [id]/
+        - page.jsx
+  - Components/
+    - Doctor/
+      - Calendar.js
+      - Card.js
+      - cardStore.js
+      - Comment.js
+      - Info.js
+      - TimeRangePicker.tsx
+      - TimeSlot.js
+    - Util/
+      - axiosInterceptors.js
+      - DatePicker.tsx
+      - LogoutButton.js
+      - NotifBadge.js
+  - lib/
+    - axios.js
+  - store/
+    - appointmentStore.js
+    - authStore.ts
+    - therapistScheduleStore.js
+
+
+# Source File Contents
+
+
+
+--- START OF layout.js ---
+// Path: app\layout.js
+
+"use client";
+import "./globals.css";
+import "./styles/fonts.css";
+
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronDown, User } from "lucide-react";
+import LogoutButton from "@/Components/Util/LogoutButton";
+import { useEffect } from "react";
+import { useAuthStore } from "@/store/authStore";
+
+export default function RootLayout({ children }) {
+  const hydrate = useAuthStore((s) => s.hydrate);
+
+  useEffect(() => {
+    hydrate();
+  }, []);
+
+  return (
+    <html lang="fa" data-theme="Pixel" dir="rtl">
+      <body className="">
+          <div className="bg-base-100/90 text-base-content sticky top-0 z-30 flex h-16 w-full [transform:translate3d(0,0,0)] justify-center backdrop-blur transition-shadow duration-100 print:hidden">
+            <nav className="navbar w-full py-0">
+              <div className="flex flex-1 items-center md:gap-1 lg:gap-2">
+                <Link href="/" className="ml-auto px-4">
+                  <div className="h-10 overflow-hidden flex items-center">
+                    <Image
+                      src="/images/Samsung-logo-typing-3-1024x1024.jpg"
+                      alt="Logo"
+                      width={200}
+                      height={40}
+                      className="object-contain mix-blend-multiply -my-6"
+                      priority
+                    />
+                  </div>
+                </Link>
+              </div>
+              <LogoutButton />
+              <div className="flex xl:gap-1">
+                <div className="hidden flex-none items-center lg:inline-block">
+                  <a
+                    data-sveltekit-preload-data=""
+                    href="/store/"
+                    className="btn btn-sm text-sm bg-base-200 rounded-md btn-ghost drawer-button font-normal"
+                  >
+                    <User size={20} />
+                    حسین سخاوتی
+                    <ChevronDown size={10} />
+                  </a>
+                </div>
+              </div>
+            </nav>
+          </div>
+          {children}
+      </body>
+    </html>
+  );
+}
+
+--- END OF layout.js ---
+
+
+
+--- START OF page.js ---
+// Path: app\page.js
+
+import Link from "next/link";
+import Psy from "../../public/psy.svg";
+
+export default function Home() {
+  return (
+    <div className="">
+      <div>
+        <div class="flex min-h-[calc(100vh-4rem)] items-center justify-center px-2 py-10 text-center xl:justify-start xl:ps-10 xl:pe-0 xl:text-start">
+          <div className="flex-1/2">
+            <div class="flex animate-[reveal-top-slow_0.5s] flex-col items-center gap-6 xl:flex-row">
+              <div class="tooltip tooltip-accent" data-tip="copy">
+                <button class="btn btn-sm cursor-copy rounded-full font-mono font-light">
+                  <pre>
+                    <code>npm i -D daisyui@latest</code>
+                  </pre>
+                </button>
+              </div>
+
+              <Link
+                href="https://www.youtube.com/watch?v=bYznFmzL820"
+                target="_blank"
+                rel="nofollow"
+                class="group text-base-content/70 hover:text-base-content flex items-center gap-2 rounded-lg pe-2 text-left text-[0.625rem] transition-all duration-300"
+              >
+                Image Watch <br />
+                daisyUI 5.0 intro
+              </Link>
+            </div>
+
+            <div class="h-4"></div>
+            <h1 class="font-title text-center text-[clamp(1.5rem,3.5vw,4rem)] leading-[1.1] [word-break:auto-phrase] xl:w-[115%] xl:text-start [:root[dir=rtl]_&amp;]:leading-[1.35]">
+              <div class="font-thin [&amp;:first-line]:font-black">
+                توسعه Tailwind&nbsp;CSS <br />
+                سریع‌تر، تمیزتر، آسان‌تر
+              </div>
+            </h1>
+            <div class="h-4"></div>
+            <p class="text-base-content/70 font-title py-4 font-light [text-wrap:balance] md:text-lg xl:text-2xl">
+              daisyUI پلاگینی است برای Tailwind CSS که دوست خواهید داشت! <br />
+              این پلاگین کامپوننت‌های مفیدی را ارائه می‌دهد <br />
+              تا به شما کمک کند کد کمتری بنویسید و سریع‌تر بسازید.
+            </p>
+            <div class="h-10"></div>
+            <div>
+              <div class="inline-flex w-full animate-[reveal-slow_0.5s] flex-col items-stretch justify-center gap-2 px-4 md:flex-row xl:justify-start xl:px-0">
+                <a
+                  href="/discord/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Discord"
+                  class="btn md:btn-lg group shrink-0 rounded-full [@media(min-width:768px)]:px-10"
+                ></a>
+                <a
+                  data-sveltekit-preload-data=""
+                  href="/docs/install/"
+                  class="btn btn-neutral md:btn-lg group max-w-86 grow rounded-full px-12"
+                >
+                  چگونه استفاده کنیم؟{" "}
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-1/2 p-5">
+            <Psy className="text-secondary" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+--- END OF page.js ---
+
+
+
+--- START OF route.js ---
+// Path: app\api\therapist-schedule\route.js
+
+// ─── app/api/therapist-schedule/route.js ───
+
+import { NextRequest, NextResponse } from "next/server";
+import path from "path";
+import { promises as fs } from "fs";
+
+// ✅ Use Node.js runtime since we need `fs`
+export const runtime = "nodejs";
+
+/** GET handler (unchanged) **/
+export async function GET() {
+  return NextResponse.json({ message: "Hello from Next.js API!" });
+}
+
+export async function POST(request) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch (err) {
+    return NextResponse.json(
+      { error: "Invalid JSON body" },
+      { status: 400 }
+    );
+  }
+
+  const { schedule } = payload;
+  if (!schedule || typeof schedule !== "object") {
+    return NextResponse.json(
+      { error: "No schedule provided or invalid format" },
+      { status: 400 }
+    );
+  }
+
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    "database",
+    "temp2.json"
+  );
+
+  try {
+    const content = JSON.stringify({ schedule }, null, 2);
+    await fs.writeFile(filePath, content, "utf8");
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    console.error("File write error:", err);
+    return NextResponse.json(
+      { error: "Failed to write schedule to disk" },
+      { status: 500 }
+    );
+  }
+}
+
+--- END OF route.js ---
+
+
+
+--- START OF page.jsx ---
+// Path: app\booking\page.jsx
+
+"use client";
+import { Suspense, useEffect, useState } from "react";
+import { CalendarClockIcon } from "lucide-react";
+import Card from "../../Components/Doctor/Card";
+import doctors from "./temp.json";
+import DatePicker from "../../Components/Util/DatePicker";
+import { useAuthStore } from "@/store/authStore";
+import axios from "@/lib/axios";
+
+export default function Booking() {
+  const [selected, setSelected] = useState(null);
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const [me, setMe] = useState(null);
+  useEffect(() => {
+    async function fetchUser() {
+      const res = await axios.get("/me");
+      setMe(res.data);
+    }
+
+    fetchUser();
+  }, [accessToken]);
+
+  return (
+    <div className="mx-5">
+      {me && <pre>{JSON.stringify(me, null, 2)}</pre>}
+      <button className="btn btn-neutral fixed bottom-6 inset-x-0 w-fit mx-auto z-50">
+        <CalendarClockIcon color="white" size={18} />
+        انتخاب تاریخ
+      </button>
+      <div className="flex w-full flex-col">
+        <div className="card bg-base-300 rounded-box grid h-20 place-items-center">
+          <div className="flex w-full relative">
+            <div className="card bg-base-300 rounded-box grid h-20 place-items-center relative">
+              <DatePicker
+                onSelect={(date, time) => setSelected({ date, time })}
+                selectedDate={selected?.date}
+              />
+            </div>
+            <div className="divider divider-horizontal"></div>
+            <div className="card bg-base-300 rounded-box grid h-20 place-items-center">
+              {selected && (
+                <div className="text-sm font-medium text-right">
+                  <div>تاریخ: {selected.date}</div>
+                  <div>
+                    ساعت: {selected.time[0]} تا {selected.time[1]}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="divider"></div>
+        <div className="card rounded-box grid p-5">
+          <div className="flex flex-col items-start gap-1 p-0 m-0">
+            <h1 className="ss02 flex items-center gap-2 text-2xl font-bold">
+              انتخاب درمانگر
+            </h1>
+            <p className="text-sm font-normal flex align-center">
+              <span className="inline-flex items-center">1159 متخصص</span>
+              &nbsp;-&nbsp;
+              <span className="inline-flex items-center">
+                31 تیر تا 18 مرداد
+              </span>
+            </p>
+          </div>
+
+          <div className="w-full flex justify-center">
+            <section className="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] w-full gap-4 mt-10">
+              {doctors.map((doctor, idx) => (
+                <Card
+                  key={doctor.fullName + idx}
+                  id={doctor.id}
+                  profile={doctor}
+                  availableDates={Object.keys(doctor.schedule)}
+                  availableTimes={doctor.schedule}
+                />
+              ))}
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+--- END OF page.jsx ---
+
+
+
+--- START OF page.jsx ---
+// Path: app\booking\[id]\page.jsx
+
+// app/booking/[id]/page.jsx
+"use client";
+import { notFound } from "next/navigation";
+import { useState } from "react";
+import { useAppointmentStore } from "@/store/appointmentStore";
+import { use } from "react";
+import TimeSlot from "@/Components/Doctor/TimeSlot";
+import doctors from "@/app/booking/temp.json";
+import moment, { Moment } from "moment-jalaali";
+import Calendar from "@/Components/Doctor/Calendar";
+import Toman from "../../../../public/images/util/toman.svg";
+import Info from "@/Components/Doctor/Info"
+
+export default function BookingDetail({ params }) {
+  const { id } = use(params);
+  const [selected, setSelected] = useState(null);
+  const appointmentStore = useAppointmentStore.getState();
+  const ZsetSelectedSlot = useAppointmentStore(s => s.setSelectedSlot);
+  if (!id) notFound();
+  const doctor = doctors.find(doctor => String(doctor.id) === String(id));
+  if (!doctor) notFound();
+  const [month, setMonth] = useState(moment()); // current displayed month (Jalali aware)
+
+  const selectedDate = appointmentStore.selectedDate;
+  const [selectedCalendar, setSelectedCalendar] = useState(selectedDate);
+
+
+  // Ensure doctor exists
+
+  // Get available times for the selected date from doctor's schedule
+  const availableTimes =
+    doctor.schedule && selectedDate ? doctor.schedule || {} : {};
+  const minMonth = moment().clone().subtract(2, "jMonth").startOf("jMonth");
+  const maxMonth = moment().clone().add(2, "jMonth").startOf("jMonth");
+
+  const disablePrev = month.isSameOrBefore(minMonth, "day");
+  const disableNext = month.isSameOrAfter(maxMonth, "day");
+
+  const handleSelectDay = day => {
+    // const dateStr = formatJDate(day);
+    // setSelected(dateStr);
+    // // Keep picker open until user picks time? or close immediately? You currently close.
+    // setShow(false);
+    // onSelect(dateStr, timeRange);
+  };
+
+  return (
+    <div className="flex">
+      <div className="flex flex-3/12 bg-amber-300 p-5 sticky top-15 self-start">
+        <div className="card p-5 w-full h-fit bg-base-100 card-border border-base-300 from-base-content/5 bg-linear-to-bl to-50%">
+          <h1 className="font-bold">تاریخ و زمان جلسه</h1>
+          <div className="divider"></div>
+          <Calendar
+            month={month}
+            disablePrev={disablePrev}
+            disableNext={disableNext}
+            handleSelectDay={handleSelectDay}
+            selected={selectedCalendar}
+            hasTimeRange={false}
+          />
+          <TimeSlot
+            availableTimes={availableTimes}
+            selectedDate={selectedDate}
+            selectedSlot={appointmentStore.selectedSlot}
+            setSelectedSlot={ZsetSelectedSlot}
+            className="flex flex-wrap gap-2 justify-start py-2 px-1"
+          />
+          <div className="divider"></div>
+          <div className="flex justify-between items-center my-4">
+            <h2>جمع پرداختی</h2>
+            <div className="flex flex-row items-center">
+              <span className="ml-1 text-h4">25000</span>
+              <div className="flex mb-0.5">
+                <Toman style={{ width: 14, height: 14, fill: "black" }} />
+              </div>
+            </div>
+          </div>
+          <button className="btn btn-primary">پرداخت</button>
+        </div>
+      </div>
+      <div className="flex flex-9/12 p-5">
+        <Info id={id} /> {/* whitin is two h-80 */} 
+      </div>
+      {/* <div className="flex flex-wrap flex-1/12 bg-cyan-700">
+        <h1>appointmentStore.selectedDate: {appointmentStore.selectedDate}</h1>
+        <h1>appointmentStore.selectedSlot: {appointmentStore.selectedSlot}</h1>
+      </div> */}
+    </div>
+  );
+}
+
+--- END OF page.jsx ---
+
+
+
+--- START OF page.tsx ---
+// Path: app\login\page.tsx
+
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useAuthStore } from '@/store/authStore';
+
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
+  const router = useRouter();
+  const login = useAuthStore((s) => s.login);
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    try {
+      await login(email, password);
+      router.push("/booking");
+    } catch (error: any) {
+      setErr(error?.response?.data?.msg || "Login failed");
+    }
+  };
+
+  return (
+    <main className="min-h-screen flex items-center justify-center">
+      <form className="space-y-4" onSubmit={handleSubmit}>
+        <h1 className="text-2xl font-bold">Login</h1>
+        <input
+          type="email"
+          required
+          placeholder="Email"
+          className="input input-bordered w-full"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <input
+          type="password"
+          required
+          placeholder="Password"
+          className="input input-bordered w-full"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <button className="btn btn-primary w-full" type="submit">
+          Login
+        </button>
+        {err && <p className="text-red-500">{err}</p>}
+      </form>
+    </main>
+  );
+}
+
+--- END OF page.tsx ---
+
+
+
+--- START OF page.tsx ---
+// Path: app\register\page.tsx
+
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import axios from "@/lib/axios";
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    fullname: "",
+    phone: "",
+    email: "",
+    password: "",
+  });
+  const [err, setErr] = useState("");
+
+  const handleChange = (e: any) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    try {
+      await axios.post("/auth/register", form);
+      router.push("/login");
+    } catch (error: any) {
+      setErr(error?.response?.data?.msg || "Registration failed");
+    }
+  };
+
+  return (
+    <main className="min-h-screen flex items-center justify-center">
+      <form className="space-y-4" onSubmit={handleSubmit}>
+        <h1 className="text-2xl font-bold">Register</h1>
+        <input
+          name="fullname"
+          placeholder="Full Name"
+          required
+          className="input input-bordered w-full"
+          onChange={handleChange}
+        />
+        <input
+          name="phone"
+          placeholder="Phone"
+          required
+          className="input input-bordered w-full"
+          onChange={handleChange}
+        />
+        <input
+          name="email"
+          type="email"
+          placeholder="Email"
+          required
+          className="input input-bordered w-full"
+          onChange={handleChange}
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          required
+          className="input input-bordered w-full"
+          onChange={handleChange}
+        />
+        <button className="btn btn-primary w-full" type="submit">
+          Register
+        </button>
+        {err && <p className="text-red-500">{err}</p>}
+      </form>
+    </main>
+  );
+}
+
+--- END OF page.tsx ---
+
+
+--- Context threshold reached. Skipping remaining files. ---

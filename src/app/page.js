@@ -1,103 +1,70 @@
-import Image from "next/image";
+import Link from "next/link";
+import Psy from "../../public/psy.svg";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="">
+      <div>
+        <div class="flex min-h-[calc(100vh-4rem)] items-center justify-center px-2 py-10 text-center xl:justify-start xl:ps-10 xl:pe-0 xl:text-start">
+          <div className="flex-1/2">
+            <div class="flex animate-[reveal-top-slow_0.5s] flex-col items-center gap-6 xl:flex-row">
+              <div class="tooltip tooltip-accent" data-tip="copy">
+                <button class="btn btn-sm cursor-copy rounded-full font-mono font-light">
+                  <pre>
+                    <code>npm i -D daisyui@latest</code>
+                  </pre>
+                </button>
+              </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+              <Link
+                href="https://www.youtube.com/watch?v=bYznFmzL820"
+                target="_blank"
+                rel="nofollow"
+                class="group text-base-content/70 hover:text-base-content flex items-center gap-2 rounded-lg pe-2 text-left text-[0.625rem] transition-all duration-300"
+              >
+                Image Watch <br />
+                daisyUI 5.0 intro
+              </Link>
+            </div>
+
+            <div class="h-4"></div>
+            <h1 class="font-title text-center text-[clamp(1.5rem,3.5vw,4rem)] leading-[1.1] [word-break:auto-phrase] xl:w-[115%] xl:text-start [:root[dir=rtl]_&amp;]:leading-[1.35]">
+              <div class="font-thin [&amp;:first-line]:font-black">
+                توسعه Tailwind&nbsp;CSS <br />
+                سریع‌تر، تمیزتر، آسان‌تر
+              </div>
+            </h1>
+            <div class="h-4"></div>
+            <p class="text-base-content/70 font-title py-4 font-light [text-wrap:balance] md:text-lg xl:text-2xl">
+              daisyUI پلاگینی است برای Tailwind CSS که دوست خواهید داشت! <br />
+              این پلاگین کامپوننت‌های مفیدی را ارائه می‌دهد <br />
+              تا به شما کمک کند کد کمتری بنویسید و سریع‌تر بسازید.
+            </p>
+            <div class="h-10"></div>
+            <div>
+              <div class="inline-flex w-full animate-[reveal-slow_0.5s] flex-col items-stretch justify-center gap-2 px-4 md:flex-row xl:justify-start xl:px-0">
+                <a
+                  href="/discord/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Discord"
+                  class="btn md:btn-lg group shrink-0 rounded-full [@media(min-width:768px)]:px-10"
+                ></a>
+                <a
+                  data-sveltekit-preload-data=""
+                  href="/docs/install/"
+                  class="btn btn-neutral md:btn-lg group max-w-86 grow rounded-full px-12"
+                >
+                  چگونه استفاده کنیم؟{" "}
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-1/2 p-5">
+            <Psy className="text-secondary" />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,39 @@
+/* styles/fonts.css */
+
+/* IRANYekan */
+@font-face {
+  font-family: 'IRANYekan';
+  src: url('/fonts/iranyekan/IRANYekanXVF.woff') format('woff');
+}
+
+/* Ray */
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-1.woff') format('woff');
+  font-weight: 100;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-Medium.woff') format('woff');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-Bold.woff') format('woff');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-ExtraBold.woff') format('woff');
+  font-weight: 800;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-ExtraBlack.woff') format('woff');
+  font-weight: 900;
+}
+@font-face {
+  font-family: 'Ray';
+  src: url('/fonts/ray/Ray-Black.woff') format('woff');
+  font-weight: 950;
+}
